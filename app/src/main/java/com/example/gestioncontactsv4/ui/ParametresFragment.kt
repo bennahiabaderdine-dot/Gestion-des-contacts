@@ -1,20 +1,14 @@
-
 package com.example.gestioncontactsv4.ui
-
 import android.os.Bundle
 import androidx.preference.PreferenceFragmentCompat
 import com.example.gestioncontactsv4.R
-
 class ParametresFragment : PreferenceFragmentCompat() {
-
     override fun onCreatePreferences(
-        savedInstanceState: Bundle?,
+        savedInstanceState:Bundle?,
         rootKey: String?
     ) {
 
         setPreferencesFromResource(
-            R.xml.preferences,
-            rootKey
-        )
+            R.xml.preferences, rootKey)
     }
 }

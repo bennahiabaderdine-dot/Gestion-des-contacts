@@ -11,9 +11,7 @@ class ContactDbHelper private constructor(context: Context) :
         null,
         ContactContract.DATABASE_VERSION
     ) {
-
     companion object {
-
         @Volatile
         private var instance: ContactDbHelper? = null
 
@@ -29,7 +27,6 @@ class ContactDbHelper private constructor(context: Context) :
             }
         }
     }
-
     override fun onCreate(db: SQLiteDatabase) {
 
         val sql = """
@@ -44,68 +41,79 @@ class ContactDbHelper private constructor(context: Context) :
                 ${ContactContract.ContactEntry.COLUMN_LONGITUDE} REAL
             )
         """
-
         db.execSQL(sql)
-
         ajouterContactsDemo(db)
     }
-
     private fun ajouterContactsDemo(db: SQLiteDatabase) {
-
-        val contacts = listOf(
-
+        val cursor=db.rawQuery(
+            "SELECT COUNT(*) FROM ${ContactContract.ContactEntry.TABLE_NAME}",
+            null
+        )
+        val count=cursor.use {
+            if (it.moveToFirst()) it.getInt(0) else 0
+        }
+        if (count>0) return
+        val contacts=listOf(
             Contact(
-                nom = "Ben Ali",
-                prenom = "Ahmed",
-                telephone = "22111222",
-                email = "ahmed@gmail.com"
+                nom="Ben Ali",
+                prenom="Ahmed",
+                telephone="22111222",
+                email="ahmed@gmail.com",
+                latitude=36.8065,
+                longitude=10.1815
             ),
-
             Contact(
-                nom = "Trabelsi",
-                prenom = "Sami",
-                telephone = "55111222",
-                email = "sami@gmail.com"
+                nom="Mansour",
+                prenom="Ali",
+                telephone="99111222",
+                email="ali@gmail.com",
+                latitude=34.7406,
+                longitude=10.7603
             ),
-
             Contact(
-                nom = "Mansour",
-                prenom = "Ali",
-                telephone = "99111222",
-                email = "ali@gmail.com"
+                nom="Haddad",
+                prenom="Amira",
+                telephone="20111222",
+                email="amira@gmail.com",
+                latitude=36.8665,
+                longitude=10.3349
             ),
-
             Contact(
-                nom = "Haddad",
-                prenom = "Amira",
-                telephone = "20111222"
+                nom="ben ahmed",
+                prenom="amine",
+                telephone="54236980",
+                email="amine123@gamil.com",
+                latitude=35.8256,
+                longitude=10.6369
             ),
-
             Contact(
-                nom = "Jaziri",
-                prenom = "Youssef",
-                telephone = "23111222"
+                nom="O’Neil",
+                prenom="jeaun",
+                telephone="25413567",
+                email="O’Neil@gmail.com",
+                latitude=36.8665,
+                longitude=10.3349
             )
         )
-
         for (contact in contacts) {
-
-            val values = ContentValues()
-
-            values.put("nom", contact.nom)
-            values.put("prenom", contact.prenom)
-            values.put("telephone", contact.telephone)
-            values.put("email", contact.email)
-
-            db.insert("contacts", null, values)
+            val values=ContentValues()
+            values.put("nom",contact.nom)
+            values.put("prenom",contact.prenom)
+            values.put("telephone",contact.telephone)
+            values.put("email",contact.email)
+            if (contact.latitude !=null) {
+                values.put("latitude", contact.latitude)
+            }
+            if (contact.longitude!=null) {
+                values.put("longitude",contact.longitude)
+            }
+            db.insert("contacts",null,values)
         }
     }
-
     override fun onUpgrade(
-        db: SQLiteDatabase,
-        oldVersion: Int,
-        newVersion: Int
+        db:SQLiteDatabase,
+        oldVersion:Int,
+        newVersion:Int
     ) {
-        // Les migrations seront ajoutées ici.
     }
 }

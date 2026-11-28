@@ -100,6 +100,12 @@ class ContactViewModel(application: Application) :
         }
     }
 
+    suspend fun verifierTelephoneExiste(telephone: String, idContact: Long): Boolean {
+        return withContext(Dispatchers.IO) {
+            dao.isPhoneDuplicate(telephone, idContact)
+        }
+    }
+
     suspend fun obtenirContact(id: Long): Contact? {
 
         return withContext(Dispatchers.IO) {
